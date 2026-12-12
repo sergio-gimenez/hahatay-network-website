@@ -28,6 +28,46 @@
 </section>
 
 <section class="hh-stats hh-bleed" aria-labelledby="hh-stats-title">
+  <div class="hh-live" id="hh-live" hidden
+    data-now="{{ i18n "home.live.just_now" }}"
+    data-mins="{{ i18n "home.live.mins_ago" }}"
+    data-hours="{{ i18n "home.live.hours_ago" }}"
+    data-stale="{{ i18n "home.live.stale" }}"
+    data-status-up="{{ i18n "home.live.status_up" }}"
+    data-status-degraded="{{ i18n "home.live.status_degraded" }}"
+    data-status-down="{{ i18n "home.live.status_down" }}"
+    data-users-unit="{{ i18n "home.live.users_short" }}">
+    <div class="hh-live-head">
+      <h2 class="hh-kicker hh-live-title">
+        <span class="hh-live-dot" id="hh-live-dot" aria-hidden="true"></span>
+        {{ i18n "home.live.title" }}
+      </h2>
+      <span class="hh-live-age" id="hh-live-age"></span>
+    </div>
+    <dl>
+      <div>
+        <dt>{{ i18n "home.live.users_now" }}</dt>
+        <dd id="hh-live-users-now">—</dd>
+      </div>
+      <div>
+        <dt>{{ i18n "home.live.users_24h" }}</dt>
+        <dd id="hh-live-users-24h">—</dd>
+      </div>
+      <div>
+        <dt>{{ i18n "home.live.traffic" }}</dt>
+        <dd><span id="hh-live-traffic">—</span><small>Mbps</small></dd>
+      </div>
+      <div>
+        <dt>{{ i18n "home.live.sites" }}</dt>
+        <dd><span id="hh-live-sites">—</span><small id="hh-live-sites-tot">/4</small></dd>
+      </div>
+      <div>
+        <dt>{{ i18n "home.live.links" }}</dt>
+        <dd><span id="hh-live-links">—</span><small id="hh-live-links-tot">/3</small></dd>
+      </div>
+    </dl>
+  </div>
+
   <h2 id="hh-stats-title" class="hh-kicker">{{ i18n "home.stats.title" }}</h2>
   <dl>
     {{- range $home.stats }}
@@ -45,6 +85,8 @@
     <p class="hh-source">{{ i18n "home.stats.source" }} <a href="{{ .RelPermalink }}" hreflang="en">{{ .Title }}</a></p>
   {{- end }}
 </section>
+{{- $liveJs := resources.Get "js/live.js" | resources.Minify | resources.Fingerprint (site.Params.fingerprintAlgorithm | default "sha256") }}
+<script src="{{ $liveJs.RelPermalink }}" integrity="{{ $liveJs.Data.Integrity }}" defer></script>
 
 {{- $news := first 3 (where site.RegularPages "Section" "news_articles").ByDate.Reverse }}
 {{- with $news }}

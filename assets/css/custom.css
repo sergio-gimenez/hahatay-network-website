@@ -589,6 +589,87 @@ a.hh-more:hover,
   background: var(--hh-ink);
 }
 
+/* ── live status on map & stats band (assets/js/live.js) ─────────────────── */
+.hh-live {
+  margin-bottom: 2.75rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.14);
+}
+.hh-live-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.hh-live-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+}
+.hh-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex: none;
+}
+.hh-live-dot.is-ok {
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgb(34 197 94 / 0.25);
+  animation: hh-live-blink 2.4s ease-in-out infinite;
+}
+.hh-live-dot.is-stale {
+  background: #f59e0b;
+}
+@keyframes hh-live-blink {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgb(34 197 94 / 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgb(34 197 94 / 0.06);
+  }
+}
+.hh-live-age {
+  font-size: 0.82rem;
+  color: rgb(var(--color-neutral-400));
+}
+.hh-link.is-up {
+  stroke: #16a34a;
+}
+.dark .hh-link.is-up {
+  stroke: #4ade80;
+}
+.hh-link.is-down {
+  stroke: var(--hh-muted);
+  stroke-dasharray: 2 5;
+  opacity: 0.45;
+  animation: none;
+}
+.hh-node.is-up circle:last-of-type {
+  fill: #22c55e;
+  stroke: #15803d;
+}
+.hh-node.is-degraded circle:last-of-type {
+  fill: var(--hh-yellow);
+  stroke: #b45309;
+}
+.hh-node.is-down circle:last-of-type {
+  fill: var(--hh-land);
+  stroke: var(--hh-muted);
+  opacity: 0.65;
+}
+.hh-node.is-down .hh-pulse {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hh-live-dot.is-ok {
+    animation: none;
+  }
+}
+
 /* ── footer: what this visit downloaded (layouts/partials/extend-footer.html) ── */
 .hh-weight {
   margin-top: 1rem;
