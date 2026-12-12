@@ -642,7 +642,8 @@ a.hh-more:hover,
 .dark .hh-link.is-up {
   stroke: #4ade80;
 }
-.hh-link.is-down {
+.hh-link.is-down,
+.hh-link.is-unknown {
   stroke: var(--hh-muted);
   stroke-dasharray: 2 5;
   opacity: 0.45;
@@ -656,12 +657,14 @@ a.hh-more:hover,
   fill: var(--hh-yellow);
   stroke: #b45309;
 }
-.hh-node.is-down circle:last-of-type {
+.hh-node.is-down circle:last-of-type,
+.hh-node.is-unknown circle:last-of-type {
   fill: var(--hh-land);
   stroke: var(--hh-muted);
   opacity: 0.65;
 }
-.hh-node.is-down .hh-pulse {
+.hh-node.is-down .hh-pulse,
+.hh-node.is-unknown .hh-pulse {
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {

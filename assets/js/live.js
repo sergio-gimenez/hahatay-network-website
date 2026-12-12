@@ -4,6 +4,13 @@
 
   const byId = (id) => document.getElementById(id);
   const ds = box.dataset;
+  const STATES = ["is-up", "is-degraded", "is-down", "is-unknown"];
+  let last = null;
+
+  function setState(el, state) {
+    el.classList.remove(...STATES);
+    el.classList.add(state);
+  }
 
   function fmtAge(iso) {
     if (!iso) return { text: "", stale: true };
@@ -47,16 +54,18 @@
     byId("hh-live-links-tot").textContent = `/${g.links_total ?? 3}`;
     box.hidden = false;
 
-    // Color hero map nodes + update hover tooltips
+    // Color hero map nodes + update hover tooltips. An old reading says nothing about now: gray.
     if (g.sites) {
       Object.entries(g.sites).forEach(([id, s]) => {
         const el = document.querySelector(`.hh-node[data-node="${id}"]`);
         if (!el) return;
-        el.classList.remove("is-up", "is-degraded", "is-down");
-        el.classList.add(
-          s.status === "up" ? "is-up" : s.status === "degraded" ? "is-degraded" : "is-down"
-        );
         const title = el.querySelector("title");
+        if (age.stale) {
+          setState(el, "is-unknown");
+          if (title) title.textContent = `${s.name} · ${age.text}`;
+          return;
+        }
+        setState(el, s.status === "up" ? "is-up" : s.status === "degraded" ? "is-degraded" : "is-down");
         if (title) {
           const u = ds.usersUnit || "users";
           const mbps = typeof s.traffic_mbps === "number" ? s.traffic_mbps.toFixed(1) : "0.0";
@@ -65,13 +74,12 @@
       });
     }
 
-    // Color hero map radio links (flowing when UP, static muted when DOWN)
+    // Color hero map radio links (flowing when UP, static muted when DOWN or unknown)
     if (g.links) {
       Object.entries(g.links).forEach(([id, lk]) => {
         const el = document.querySelector(`.hh-link[data-link="${id}"]`);
         if (!el) return;
-        el.classList.remove("is-up", "is-down");
-        el.classList.add(lk.status === "up" ? "is-up" : "is-down");
+        setState(el, age.stale ? "is-unknown" : lk.status === "up" ? "is-up" : "is-down");
       });
     }
   }
@@ -80,8 +88,12 @@
     if (document.hidden) return;
     fetch("/api/live.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && apply(d))
-      .catch(() => {});
+      .catch(() => null)
+      .then((d) => {
+        // Without a new reading, show the last one again so that its age keeps growing.
+        last = d || last;
+        if (last) apply(last);
+      });
   }
 
   load();
