@@ -66,9 +66,11 @@
   </g>
   <g class="hh-links">
     {{- range $net.links }}
-      {{- $a := index $pos (index . 0) }}
-      {{- $b := index $pos (index . 1) }}
-      <path class="hh-link" d="M{{ printf "%.1f %.1f" $a.x $a.y }}L{{ printf "%.1f %.1f" $b.x $b.y }}" />
+      {{- $from := index . 0 }}
+      {{- $to := index . 1 }}
+      {{- $a := index $pos $from }}
+      {{- $b := index $pos $to }}
+      <path class="hh-link" data-link="{{ $from }}-{{ $to }}" d="M{{ printf "%.1f %.1f" $a.x $a.y }}L{{ printf "%.1f %.1f" $b.x $b.y }}" />
     {{- end }}
   </g>
   <g class="hh-nodes">
